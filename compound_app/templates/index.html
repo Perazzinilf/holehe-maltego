@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compound Solubility &amp; Extraction Reference</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<div class="app">
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">⚗️ ChemRef</div>
+    <p class="tagline">Solubility · Solvents · Freebasing</p>
+    <hr/>
+    <div class="sidebar-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Click <strong>Add compound</strong></li>
+        <li>Type a name and press <kbd>Enter</kbd></li>
+        <li>Results fill in automatically</li>
+      </ol>
+    </div>
+    <div class="sidebar-section">
+      <h3>Data sources</h3>
+      <p>Curated database + Claude AI fallback for unknown compounds.</p>
+    </div>
+    <div class="sidebar-section badge-row">
+      <span class="badge">Educational use only</span>
+    </div>
+  </aside>
+
+  <!-- ── Main ───────────────────────────────────────────────── -->
+  <main class="main">
+    <div class="topbar">
+      <h1>Compound Reference Table</h1>
+      <button id="add-btn" class="btn-primary">+ Add compound</button>
+    </div>
+
+    <!-- Table container -->
+    <div class="table-wrapper">
+      <table id="compounds-table">
+        <thead>
+          <tr>
+            <th class="col-name">Compound</th>
+            <th class="col-iupac">IUPAC / Notes</th>
+            <th class="col-solubility">Solubility</th>
+            <th class="col-solvents">Best Solvents</th>
+            <th class="col-freebase">Freebasing</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="compounds-body">
+          <!-- rows added dynamically -->
+        </tbody>
+      </table>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">⚗️</div>
+        <p>No compounds added yet.</p>
+        <button class="btn-primary" onclick="addRow()">+ Add your first compound</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── Detail modal ──────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <h2 id="modal-title"></h2>
+    <p id="modal-iupac" class="modal-iupac"></p>
+    <div class="modal-grid">
+      <section>
+        <h3>Solubility</h3>
+        <table class="detail-table" id="modal-solubility"></table>
+      </section>
+      <section>
+        <h3>Best Solvents</h3>
+        <table class="detail-table" id="modal-solvents"></table>
+      </section>
+      <section class="span-full">
+        <h3>Freebasing</h3>
+        <div id="modal-freebase" class="freebase-box"></div>
+      </section>
+      <section class="span-full">
+        <h3>pKa &amp; Notes</h3>
+        <p id="modal-notes"></p>
+      </section>
+    </div>
+    <div id="modal-source" class="source-tag"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
