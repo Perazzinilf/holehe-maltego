@@ -12,5 +12,10 @@ Educational purposes only
 ## 🛠️ For the Installation check the [wiki](https://github.com/megadose/holehe-maltego/wiki/Installation)
 ## Example
 ![](Misc/demo.gif)
+## ✅ Tests
+```bash
+pip install -r requirements-dev.txt
+pytest --cov=. --cov-report=term-missing
+```
 ## 📝 License
 [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.fr.html)
