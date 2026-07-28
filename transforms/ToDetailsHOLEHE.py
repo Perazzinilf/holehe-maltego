@@ -1,7 +1,7 @@
 from maltego_trx.maltego import MaltegoTransform, MaltegoMsg
 from maltego_trx.transform import DiscoverableTransform
-from maltego_trx.maltego import OverlayPosition, OverlayType
 from extensions import registry
+from utils import get_timeout, add_found_account, add_linked_entity
 from holehe.core import *
 
 
@@ -15,12 +15,6 @@ class ToDetailsHOLEHE(DiscoverableTransform):
     def create_entities(cls, request: MaltegoMsg, response: MaltegoTransform):
 
         async def maincore():
-
-            def get_timeout():
-                """Get Timeout from Gravatar.com"""
-                check_timeout = httpx.get("https://gravatar.com")
-                timeout_value = int(check_timeout.elapsed.total_seconds() * 6) + 5
-                return timeout_value
 
             email = request.Value
             # Import Modules
@@ -44,17 +38,13 @@ class ToDetailsHOLEHE(DiscoverableTransform):
             for website in out:
 
                 if website["exists"]:
-                    web = response.addEntity("maltego.Website", website["domain"])
-                    web.addProperty("account_found", "Account Found", "loose", True)
-                    web.addOverlay("#31bd2a", OverlayPosition.NORTH_WEST, OverlayType.COLOUR)
+                    add_found_account(response, website)
 
                     if website["emailrecovery"] is not None:
-                        email = response.addEntity("maltego.EmailAddress", website["emailrecovery"])
-                        email.setLinkLabel("Found in " + website["domain"])
+                        add_linked_entity(response, "maltego.EmailAddress", website["emailrecovery"], website["domain"])
 
                     if website["phoneNumber"] is not None:
-                        email = response.addEntity("maltego.PhoneNumber", website["phoneNumber"])
-                        email.setLinkLabel("Found in " + website["domain"])
+                        add_linked_entity(response, "maltego.PhoneNumber", website["phoneNumber"], website["domain"])
 
                     if website["others"] is not None:
                         response.addEntity("maltego.Phrase", "Found from " + website["name"] + str(website["others"]))
