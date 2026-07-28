@@ -1,3 +1,3 @@
-trio
-holehe
-maltego-trx
+trio==0.33.0
+holehe==1.61
+maltego-trx==1.7.0
